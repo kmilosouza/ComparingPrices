@@ -1,0 +1,16 @@
+/*
+Source - https://stackoverflow.com/a/2145208
+Posted by Ravi Vanapalli, modified by community. See post 'Timeline' for change history
+Retrieved 2026-08-09, License - CC BY-SA 3.0
+*/
+
+body{
+  background-color: beige;
+}
+
+ul{
+  list-style: none;
+}
+li{
+  display: inline;
+}

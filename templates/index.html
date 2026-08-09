@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <title>Products List</title>
+    <link
+            rel= "stylesheet"
+            type= "text/css"
+            href="{{ url_for('static', filename='styles/style.css') }}"
+    >
+  </head>
+
+
+  <body>
+    <h1>{{title}} Products </h1>
+      <div id="menu">
+        <ul>
+          {% for product in products %}
+          <li>
+            {% for key,value in product.items() %}
+            <h4>Key: {{key}}</h4>
+            <h4>Value: {{value}}</h4>
+            {% endfor %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+  </body>
+</html>
