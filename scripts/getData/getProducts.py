@@ -1,11 +1,16 @@
+from pathlib import Path
 
 from PIL import Image
 
 from bs4 import BeautifulSoup
 import requests,os
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-image_dir = os.path.join(ROOT_DIR, "resources/images/pingodoce/")
+from scripts.readData.readProductsFromPingoDoce import images_dir
+
+#ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = Path(__file__).parent.parent.parent.absolute()
+
+image_dir = os.path.join(ROOT_DIR, "static/images/pingodoce/")
 sections_bkp = ["as-nossas-marcas", "promocoes","frutas-e-vegetais", "talho","peixaria","padaria-e-pastelaria",
             "charcutaria-e-queijos", "ovos", "manteiga-margarina-e-natas", "iogurtes-e-sobremesas",
             "leite-e-bebidas-vegetais","take-away", "congelados", "cafe-cha-e-achocolatados",
@@ -25,7 +30,8 @@ for section in sections:
         prod_img_url = soup.find_all("img", {"class": "product-tile-component-image"})
         for item in prod_img_url:
             img = Image.open(requests.get(item['src'], stream=True).raw)
-            img.save(f'{image_dir}{item['alt']}.png')
+            img_name = item['alt'].replace(" ","")
+            img.save(f'{image_dir}{img_name}.png')
 
         """
         prod_img_url = soup.find_all("a", {"class": "product-tile-image-link"})

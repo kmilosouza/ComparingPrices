@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block head %}
+    <link
+            rel= "stylesheet"
+            type= "text/css"
+            href="{{ url_for('static', filename='styles/style.css') }}"
+    >
+    <title>{% block title %}{% endblock %} - My Webpage</title>
+    {% endblock %}
+</head>
+<body>
+<h1>{{title}} Products </h1>
+    <div class="container">
+        <div class="white-box">
+            <div class="items">
+              {% for product in products %}
+                <div class="item">
+                        <div class="product">
+                        <img src="{{ url_for('static', filename=product['img']) }}"
+                            >
+                             </div>
+                    <h4>Product: {{product['item_name']}}</h4>
+                    <h4>Price: {{product['value']}}</h4>
+                    <h4>URL: {{product['img']}}</h4>
+                    </div>
+              {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="footer">
+        {% block footer %}
+        &copy; Copyright 2008 by <a href="http://domain.invalid/">you</a>.
+        {% endblock %}
+    </div>
+</body>
+</html>

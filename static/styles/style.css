@@ -1,16 +1,47 @@
-/*
-Source - https://stackoverflow.com/a/2145208
-Posted by Ravi Vanapalli, modified by community. See post 'Timeline' for change history
-Retrieved 2026-08-09, License - CC BY-SA 3.0
-*/
-
-body{
-  background-color: beige;
+* {
+  padding: 0;
+  margin: 0;
 }
 
-ul{
-  list-style: none;
+.container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: deepskyblue;
+  padding: 20px;
+  height: 100vh;
 }
-li{
-  display: inline;
+
+.white-box{
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 6px 6px 22px 2px black;
+}
+
+.items{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-gap: 30px;
+}
+
+.item{
+  background-color: pink;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.product{
+  text-align: center;
+  background-color: burlywood;
+  height: 200px;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.item img{
+  margin-top: 10px;
+  height: 90%;
 }

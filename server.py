@@ -6,7 +6,7 @@ import os
 
 ROOT_DIR = Path(__file__).parent.absolute()
 STATIC_DIR = os.path.join(ROOT_DIR, "static")
-print(STATIC_DIR)
+
 app = Flask(__name__, static_folder=STATIC_DIR)
 
 @app.route('/')
@@ -14,7 +14,7 @@ app = Flask(__name__, static_folder=STATIC_DIR)
 
 def index():
     data = TransformPingoDoce()
-    return render_template('index.html', products = data.products)
+    return render_template('base.html', products = data.products)
 
 
 
